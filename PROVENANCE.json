@@ -1,0 +1,16 @@
+{
+  "title": "When triangle areas determine gap pairs on a parabola",
+  "version": "1.0.0",
+  "article_and_claims": {
+    "claims.json": "56ffc92ee9109519e2b60fa4cd5d098f1703bc36fe01a5e6b0674e20c474f4e9",
+    "paper.tex": "17df4c4dd598a2dbb4b2f238ea51cedfce926b5fc2efb3937bdf7e5820ca179e",
+    "paper.pdf": "c5a3d4523d2df1b04803ca2ae1c2433cf54c92b9e31a0ae7b43f60274bde5b19"
+  },
+  "witnesses": {
+    "count.json": "4d6fadbffcf472c7e4d5b4c4fc750fb59fc32a531ed1c84797e94ae1a3beaffc",
+    "profiles.json": "1053ca5e8350d96acf9e48b06fdae2760c88820ca4b62aa1695e0de560030bf9",
+    "threshold.json": "5af0db06f5bebab26976c00382a7f8a00fcb83d28ba72aed960ba8e8180185b7"
+  },
+  "build": "Tectonic 0.17.0 (XeTeX), Latin Modern and Computer Modern, A4",
+  "reproduction": "Run python3 -B check_packet.py for the distribution hashes, finite outputs and replay. A PDF rebuild can have a different hash."
+}

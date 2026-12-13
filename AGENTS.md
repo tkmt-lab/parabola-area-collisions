@@ -1,0 +1,1 @@
+Read README.md, claims.json and VERIFICATION-RECORD.md. Keep the consecutive integer vertices, labelled triangulations and the distinction between area records and gap profiles explicit. Check the direct argument and the ordered-split computation after any change. Document changes to the statements, code and output hashes.

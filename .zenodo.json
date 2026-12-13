@@ -1,0 +1,22 @@
+{
+  "title": "When triangle areas determine gap pairs on a parabola",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "publication_date": "2026-12-15",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Takimoto, Tatsuhiko",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "Triangulate the convex hull of the points (i, i²) for consecutive integers i starting at zero, using just those vertices. For a face with indices i, j, k in increasing order, its type is the unordered pair of gaps j − i and k − j. Do the areas of all faces, with multiplicities but without positions, determine the multiset of types? We prove that 22 is the least number of vertices at which two type records can share an area record. At 22 vertices exactly 50 area records admit two type records and none admit more. The number of unordered pairs of labelled triangulations with equal areas as multisets and different type records is 49,120,542,720. The proof uses a width balance and a classification of the common part of two records. The programs reproduce finite witnesses and count all type records by ordered interval splits. AI systems assisted with proofs, checks, literature searches and drafting. The article and generated data are licensed under CC BY 4.0, the software and CI under Apache-2.0.",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tkmt-lab/parabola-area-collisions",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "scope": "The vertices are (i,i^2), i = 0,...,n-1, n >= 3. We triangulate their convex hull using only these vertices. Types are unordered pairs of gaps of the three abscissas. The two records of a triangulation are multisets of areas and of types, respectively. A collision is an unordered pair of triangulations with equal area records and different type records. Labels are fixed. We do not divide by reflection.",
+  "main_theorem": "threshold",
+  "claims": [
+    {
+      "id": "threshold",
+      "statement": "The smallest n admitting a collision is 22.",
+      "proof": "paper.tex, Theorem 1 and Sections 2-3",
+      "reproduce": "python3 -B reproduce.py threshold",
+      "check_scope": "Rebuild the repeated doubled areas through width 21, the integral relations and an explicit pair of triangulations on 22 vertices. Section 3 proves that the obstruction excludes every smaller width. replay.py also checks all smaller widths by enumeration."
+    },
+    {
+      "id": "profiles",
+      "statement": "At 22 vertices the signed difference of conflicting type records is unique up to sign. Exactly 50 area multisets admit multiple type records, each admitting two.",
+      "proof": "paper.tex, Sections 3-4",
+      "reproduce": "python3 -B reproduce.py profiles",
+      "check_scope": "Generate two routes for each of 25 residual profiles and check balance and distinct histograms. replay.py compares the entire list with the ordered-split census."
+    },
+    {
+      "id": "count",
+      "statement": "There are exactly 49,120,542,720 collisions at 22 vertices.",
+      "proof": "paper.tex, Theorem 1 and Sections 4-5",
+      "reproduce": "python3 -B reproduce.py count",
+      "check_scope": "Compute both multiplicities for each ambiguous area record by assigning types to widths. replay.py checks all multiplicities by ordered subtree convolution, including those outside the 50 groups."
+    }
+  ],
+  "not_claimed": [
+    "Recovery of triangle locations or of the diagonal set from the two records.",
+    "Results for nonconsecutive abscissas, arbitrary convex polygons, interior points or a different notion of triangle type.",
+    "A count of all pairs with equal areas irrespective of types, counts modulo reflection or classifications at other vertex counts.",
+    "Priority over all earlier work, a formal proof in a proof assistant or external peer review."
+  ]
+}

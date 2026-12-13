@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\DeclareMathSizes{10}{10}{8}{6}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,64,94}
+\definecolor{second}{RGB}{152,65,25}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={When triangle areas determine gap pairs on a parabola},
+            pdfauthor={Tatsuhiko Takimoto}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\texttt{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\title{When triangle areas determine\\gap pairs on a parabola}
+\author{Tatsuhiko Takimoto\\[3pt]\small Independent researcher}
+\date{\small Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Triangulate the convex hull of the points $(i,i^2)$ for
+$i=0,\ldots,n-1$. For each triangle record the two successive
+gaps between its sorted abscissas as an unordered pair. We ask whether the multiset of
+triangle areas determines the multiset of these gap pairs. A single
+area is ambiguous already for seven vertices. The ambiguity survives
+the constraint of tiling the polygon for the first time at $n=22$.
+There the difference between two conflicting gap profiles is unique
+up to sign. Two ways of connecting widths $14$ and $12$ combine
+with $25$ distinct gap profiles of forests on four intervals.
+They give exactly $50$ ambiguous area multisets and
+$49\,120\,542\,720$ unordered pairs of conflicting labelled
+triangulations.
+\end{abstract}
+
+\section{A local ambiguity and a global constraint}
+Let $W=n-1\ge 2$ and put $p_i=(i,i^2)$ for $0\le i\le W$.
+The parabola's height minus the height of the line through $p_i,p_k$
+at abscissa $t$ is $(t-i)(t-k)$. Thus consecutive vertices and
+the closing edge $p_Wp_0$ bound a strictly convex polygon.
+We triangulate it by noncrossing diagonals, using only these vertices.
+
+For $i<j<k$, put $a=j-i$ and $b=k-j$. The determinant gives
+\[
+ 2\,\mathrm{area}(p_ip_jp_k)
+ =(j-i)(k^2-i^2)-(k-i)(j^2-i^2)=ab(a+b).
+\]
+The unordered gap pair $(\min(a,b),\max(a,b))$ is the
+\emph{type} of the face. In a triangulation $X$, let $\calG(X)$ be
+the multiset of types, called the \emph{gap profile}. We represent
+the \emph{area multiset} by $\calA(X)$, doubling every area to
+keep the entries integral. A \emph{collision} is an unordered
+pair $\{X,Y\}$ with $\calA(X)=\calA(Y)$ and $\calG(X)\ne\calG(Y)$.
+The vertex labels are fixed, so reflections are counted separately
+whenever they change the diagonal set.
+
+The two types $(1,5)$ and $(2,3)$ both give $30$. Can the other
+faces hide this substitution? This asks less than recovering the
+diagonals. Either diagonal of a quadrilateral gives precisely
+the types $(1,1)$ and $(1,2)$ when $n=4$.
+
+\begin{theorem}\label{thm:main}
+The least number of vertices admitting a collision is $22$.
+At $22$ vertices the difference of conflicting gap profiles is unique
+up to sign. Exactly $50$ area multisets admit more than one gap profile. Each admits exactly two, and the number of collisions
+is $49\,120\,542\,720$.
+\end{theorem}
+
+\section{Two constraints on the difference}\label{sec:balance}
+In the subpolygon on an interval $[i,k]$, the triangle on
+$p_ip_k$ has a unique third vertex $p_j$. Its removal leaves
+the intervals $[i,j]$ and $[j,k]$. Recursing down to unit intervals
+gives an ordered full binary tree with $W$ leaves. Conversely, put
+the leaves in order on the unit intervals. The number of leaves in
+the left subtree specifies $j-i$, so each tree gives exactly one
+labelled triangulation. A node's \emph{width} is its number of leaves.
+
+Index a profile $x$ by the types $1\le a\le b$ with $a+b\le W$,
+letting $x_{ab}$ count the nodes of that type. Define integer
+matrices $A,B$ by their columns
+\[
+ A_{(a,b)}=f_{ab(a+b)},\qquad B_{(a,b)}=e_{a+b}-e_a-e_b,
+\]
+where $f_s$ indexes doubled areas and $e_d$ indexes widths.
+Each nonroot internal node occurs once as a parent and once as
+a child. Thus $Ax$ counts the entries of the area multiset and
+\begin{equation}\label{eq:balance}
+ Bx=e_W-We_1 .
+\end{equation}
+A collision has a nonzero difference $z=x-y$ with $Az=Bz=0$.
+For $W<21$ we can extend $z$ by zeros to width $21$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{All repeated doubled areas for $a+b\le21$.
+Within a row the first coordinate of $z$ is minus the sum of the others.}
+\label{tab:kernel}
+\medskip
+\begin{tabular}{rlll}
+\toprule
+Area $\times 2$ & First type & Other types & Their entries in $z$\\
+\midrule
+30   & $(2,3)$  & $(1,5)$          & $u_1$\\
+210  & $(3,7)$  & $(1,14)$         & $u_2$\\
+240  & $(4,6)$  & $(2,10),(1,15)$  & $u_3,u_4$\\
+390  & $(3,10)$ & $(2,13)$         & $u_5$\\
+420  & $(5,7)$  & $(1,20)$         & $u_6$\\
+810  & $(6,9)$  & $(3,15)$         & $u_7$\\
+1008 & $(7,9)$  & $(4,14)$         & $u_8$\\
+1020 & $(5,12)$ & $(3,17)$         & $u_9$\\
+1680 & $(6,14)$ & $(5,16)$         & $u_{10}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To check Table~\ref{tab:kernel}, group the $110$ pairs
+$(a,d-a)$, $2\le d\le21$, $1\le a\le\lfloor d/2\rfloor$,
+by $da(d-a)$. All singleton coordinates vanish by $Az=0$.
+Set $t=u_8$ and $v=u_{10}$. The rows of $Bz$ numbered
+$13,17,21,18,14,16,12,2$ give, in that order,
+\[
+\begin{array}{rrrr}
+ -2u_5=0,&-2u_9=0,&u_6+v=0,&u_7+t=0,\\
+ -u_2-t+v=0,&u_4-t-v=0,&u_3-u_6+u_9=0,&u_1-u_3-u_5=0.
+\end{array}
+\]
+Consequently the entire integer kernel is parametrized by
+\begin{equation}\label{eq:kernel}
+ (u_1,\ldots,u_{10})=(-v,v-t,-v,t+v,0,-v,-t,t,0,v).
+\end{equation}
+Indeed substitution gives zero in every remaining row, and $t,v$
+are themselves coordinates of the original integer vector.
+
+\section{Which differences fit inside one tree?}
+Suppose $v=0$ in~\eqref{eq:kernel} and $t\ne0$. Exchange $X,Y$
+to make $t>0$. Then $X$ must contain both $(4,14)$ and $(1,15)$.
+The corresponding subtrees have widths $18$ and $16$. They cannot
+be nested, since neither child of the width-$18$ node has as many
+as $16$ leaves. Disjoint subtrees would need at least $34$ leaves.
+This is impossible for $W\le21$. When $W<21$, type $(5,16)$
+is absent, so $v=0$ is compulsory. This proves the lower bound.
+
+Now take $W=21$ and $v\ne0$. There is only one root, so the
+differences $v$ at $(5,16)$ and $-v$ at $(1,20)$ force $|v|=1$.
+After exchanging the two trees we may assume $v=1$.
+The root of $X$ then has children of widths $5,16$. A node of width
+$18$ cannot occur in $X$. If $t>0$ the type $(4,14)$ is required
+there, and if $t<0$ the type $(3,15)$ is required there. Both have
+width $18$, so $t=0$.
+
+Reading off the positive and negative parts of~\eqref{eq:kernel}
+now gives
+\begin{align*}
+ P&=[(5,16),(1,15),(1,14),(5,7),(2,3)],\\
+ N&=[(1,20),(6,14),(2,10),(3,7),(1,5)].
+\end{align*}
+Here brackets denote a multiset, also viewed as a histogram. Each
+list contributes the same doubled areas $30,210,240,420,1680$.
+The two profiles in every collision must have the form
+$P+c,N+c$ with a common nonnegative histogram $c$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}cc@{}}
+\textcolor{ink}{$X$ \quad root $(5,16)$}&
+\textcolor{second}{$Y$ \quad root $(1,20)$}\\[3pt]
+{\color{ink}\small\setlength{\unitlength}{1pt}%
+\begin{picture}(182,126)
+\put(10,21){\line(1,0){27}}
+\put(24,21){\line(0,1){3}}
+\put(10,14){\line(0,1){7}}
+\put(37,14){\line(0,1){7}}
+\put(145,21){\line(1,0){27}}
+\put(159,21){\line(0,1){3}}
+\put(145,14){\line(0,1){7}}
+\put(172,14){\line(0,1){7}}
+\put(118,43){\line(1,0){41}}
+\put(139,43){\line(0,1){3}}
+\put(118,14){\line(0,1){29}}
+\put(159,36){\line(0,1){7}}
+\put(91,65){\line(1,0){48}}
+\put(115,65){\line(0,1){3}}
+\put(91,14){\line(0,1){51}}
+\put(139,58){\line(0,1){7}}
+\put(64,87){\line(1,0){51}}
+\put(90,87){\line(0,1){3}}
+\put(64,14){\line(0,1){73}}
+\put(115,80){\line(0,1){7}}
+\put(24,109){\line(1,0){66}}
+\put(57,109){\line(0,1){3}}
+\put(24,36){\line(0,1){73}}
+\put(90,102){\line(0,1){7}}
+\put(3,2){\framebox(14,12){\color{black}2}}
+\put(30,2){\framebox(14,12){\color{black}3}}
+\put(24,30){\makebox(0,0){\textbf{5}}}
+\put(57,2){\framebox(14,12){\color{black}1}}
+\put(84,2){\framebox(14,12){\color{black}1}}
+\put(111,2){\framebox(14,12){\color{black}2}}
+\put(138,2){\framebox(14,12){\color{black}5}}
+\put(165,2){\framebox(14,12){\color{black}7}}
+\put(159,30){\makebox(0,0){\textbf{12}}}
+\put(139,52){\makebox(0,0){\textbf{14}}}
+\put(115,74){\makebox(0,0){\textbf{15}}}
+\put(90,96){\makebox(0,0){\textbf{16}}}
+\put(57,118){\makebox(0,0){\textbf{21}}}
+\end{picture}}
+&\hspace{8pt}
+{\color{second}\small\setlength{\unitlength}{1pt}%
+\begin{picture}(182,126)
+\put(37,21){\line(1,0){27}}
+\put(51,21){\line(0,1){3}}
+\put(37,14){\line(0,1){7}}
+\put(64,14){\line(0,1){7}}
+\put(145,21){\line(1,0){27}}
+\put(159,21){\line(0,1){3}}
+\put(145,14){\line(0,1){7}}
+\put(172,14){\line(0,1){7}}
+\put(118,43){\line(1,0){41}}
+\put(139,43){\line(0,1){3}}
+\put(118,14){\line(0,1){29}}
+\put(159,36){\line(0,1){7}}
+\put(91,65){\line(1,0){48}}
+\put(115,65){\line(0,1){3}}
+\put(91,14){\line(0,1){51}}
+\put(139,58){\line(0,1){7}}
+\put(51,87){\line(1,0){64}}
+\put(83,87){\line(0,1){3}}
+\put(51,36){\line(0,1){51}}
+\put(115,80){\line(0,1){7}}
+\put(10,109){\line(1,0){73}}
+\put(47,109){\line(0,1){3}}
+\put(10,14){\line(0,1){95}}
+\put(83,102){\line(0,1){7}}
+\put(3,2){\framebox(14,12){\color{black}1}}
+\put(30,2){\framebox(14,12){\color{black}1}}
+\put(57,2){\framebox(14,12){\color{black}5}}
+\put(51,30){\makebox(0,0){\textbf{6}}}
+\put(84,2){\framebox(14,12){\color{black}2}}
+\put(111,2){\framebox(14,12){\color{black}2}}
+\put(138,2){\framebox(14,12){\color{black}3}}
+\put(165,2){\framebox(14,12){\color{black}7}}
+\put(159,30){\makebox(0,0){\textbf{10}}}
+\put(139,52){\makebox(0,0){\textbf{12}}}
+\put(115,74){\makebox(0,0){\textbf{14}}}
+\put(83,96){\makebox(0,0){\textbf{20}}}
+\put(47,118){\makebox(0,0){\textbf{21}}}
+\end{picture}}
+\end{tabular}
+\caption{A collision. The numbers give subtree widths. Each boxed
+width $d>1$ stands for the tree obtained by repeatedly splitting
+off a left child of width one.}\label{fig:trees}
+\end{figure}
+
+In Figure~\ref{fig:trees} the unboxed nodes have profiles
+$P+[(2,12)]$ and $N+[(2,12)]$. The seven boxes on either side
+have widths $1,1,2,2,3,5,7$ in some order, so expanding them
+adds the same multiset to both profiles. Their distinct roots
+show that the profiles differ. This realizes the lower bound.
+
+\section{The common part of two conflicting profiles}\label{sec:common}
+We count realizations by assigning splits in decreasing order of width,
+as in the proof of~\cite[Proposition~5.1]{schwob}. This also gives a
+converse to~\eqref{eq:balance}.
+
+\begin{lemma}\label{lem:realize}
+Prescribe a finite list of disjoint root intervals, with $m_d$ of
+width $d$. Let $x$ be a nonnegative integer profile. There is an ordered forest on
+these intervals with profile $x$ if and only if
+\begin{equation}\label{eq:forest}
+ Bx=\sum_d m_d e_d-\Big(\sum_d d m_d\Big)e_1.
+\end{equation}
+When this holds, the number of forests is
+\begin{equation}\label{eq:mult}
+ F(x)=2^{u(x)}\prod_{d\ge2}
+ \frac{\big(\sum_{a+b=d}x_{ab}\big)!}{\prod_{a+b=d}x_{ab}!},\qquad
+ u(x)=\sum_{a<b}x_{ab},
+\end{equation}
+where the sums and products over types use $a\le b$.
+\end{lemma}
+
+\begin{proof}
+Cancellation gives~\eqref{eq:forest}. Conversely process widths in
+decreasing order, ending at $2$. At width $d$ the available
+intervals are the prescribed roots of width $d$ and all width-$d$
+children made at larger widths. Their number equals the required
+number of splits by the $d$-row of~\eqref{eq:forest}. Assign the
+types to these distinct intervals, then choose the left child at
+each unequal split. Equal children still occupy distinct intervals,
+but there is only one cut. This gives exactly the factors
+in~\eqref{eq:mult}. These choices never change the number of
+intervals available at a later width and can be recovered from the
+finished forest.
+\end{proof}
+
+Subtract $BP=BN$ from~\eqref{eq:balance} to get
+\[
+ Bc=e_{14}-e_{12}+e_7+e_5+e_3+e_2-19e_1 .
+\]
+Here $c$ is a list of counts. In row $d$ a type $(a,b)$ contributes
+one split at $d=a+b$ and a child at each of $d=a$ and $d=b$,
+counted twice if $a=b$. No tree for $c$ is assumed.
+
+Reading down from the largest width gives no splits above $14$
+and one split at $14$. Row $12$ requires one more child than
+split. The split at $14$ can supply at most one such child,
+either directly or through $13$. Thus there is exactly one
+width-$12$ child and no split at $12$. In the direct case,
+$(2,12)$ supplies a child of width $2$, so row $2$ guarantees a
+copy of $(1,1)$. Remove this copy together with $(2,12)$. Thus
+\begin{align*}
+ c&=D+r,\qquad
+ D\in\{[(2,12),(1,1)],\,[(1,13),(1,12)]\},\\
+ Br&=e_7+e_5+e_3+e_2-17e_1.
+\end{align*}
+By Lemma~\ref{lem:realize}, $r$ ranges over the profiles of forests
+on four intervals of widths $2,3,5,7$. Every such choice works in
+both cases, since adding $D$ and either $P$ or $N$ gives the
+single-root balance. Removing one copy of $(1,1)$ from a histogram
+requires no choice of a particular node.
+
+Each pair of conflicting profiles determines $c$ by taking
+componentwise minima, then $D$ from the split of $14$, and hence
+$r$. Three different profiles with the same area multiset would
+give three pairwise differences in $\{\pm(P-N)\}$, impossible
+since the sum of two such differences cannot be a third.
+If two choices of $(D,r)$ gave the same area multiset, they would
+therefore give the same pair of profiles. Recovering $D$ and $r$
+from this pair shows that the choices coincide. Thus the choices
+of $(D,r)$ are in bijection with the ambiguous area multisets.
+
+\section{Counting the pairs}\label{sec:count}
+For sets of profiles write $U+V=\{u+v:u\in U,\ v\in V\}$,
+retaining each sum only once. The possible profiles on one
+interval satisfy
+\[
+ T_1=\{0\},\qquad
+ T_d=\bigcup_{1\le a\le d/2}\big(T_a+T_{d-a}+\{[(a,d-a)]\}\big).
+\]
+The root split distinguishes the terms in the union. For example,
+$T_5$ has two profiles from $(1,4)$ and one from $(2,3)$.
+For $d=1,\dots,7$ the set sizes are $1,1,1,2,3,6,11$. Write
+\[
+ R=T_2+T_3+T_5+T_7,\qquad
+ a_r=F(r+[(2,3)]),\qquad b_r=F(r+[(1,5)]) .
+\]
+The $33$ choices yield $25$ different sums in $R$.
+For example, a width-$7$ tree split as $(2,5)$ and a separate
+width-$5$ tree can exchange their width-$5$ profiles without
+changing the sum. Thus there are $2\cdot25=50$ ambiguous area multisets.
+
+To count the triangulations, consider the widths above seven.
+Each side has four forced unequal splits from $P$ or $N$ at
+distinct widths. The direct choice for $D$ adds one more, the
+other choice adds two. Their widths are distinct from the four
+already counted. The extra $(1,1)$ in the direct case has no
+effect on~\eqref{eq:mult}. Hence the two multiplicities are
+$(32a_r,32b_r)$ or $(64a_r,64b_r)$. Keeping the smaller forced
+types inside $F$ matters. For example, $(2,3)$ competes with any
+$(1,4)$ already present for the intervals of width five.
+
+\begin{table}[htbp]
+\centering\small
+\caption{For each pair of factors, $h$ is the number of distinct
+profiles $r\in R$ giving that pair.}\label{tab:factors}
+\medskip
+\begin{tabular}{rrr@{\hspace{3em}}rrr@{\hspace{3em}}rrr@{\hspace{3em}}rrr}
+\toprule
+$a_r$&$b_r$&$h$&$a_r$&$b_r$&$h$&$a_r$&$b_r$&$h$&$a_r$&$b_r$&$h$\\
+\midrule
+64&32&1&128&256&1&384&256&1&1024&512&1\\
+64&64&2&192&64&1&512&256&1&1024&1024&1\\
+64&128&1&192&128&1&512&512&2&1536&512&2\\
+96&32&1&256&256&2&768&256&1&1536&1024&1\\
+128&128&2&256&512&1&768&512&1&3072&1024&1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To reproduce Table~\ref{tab:factors}, form $T_1,\dots,T_7$ by the
+union above. Start with $\{0\}$ and add $T_d$ for $d=2,3,5,7$
+in turn, discarding duplicate sums after each step. For each
+remaining profile, increment the entry for $(a_r,b_r)$ by one.
+The resulting sum $\sum_{r\in R}a_rb_r$ is $9\,593\,856$.
+
+The root types distinguish the two sides. Choosing one
+triangulation from each side gives one unordered pair.
+This proves Theorem~\ref{thm:main} with the count
+\[
+ \sum_{r\in R}\big(32^2+64^2\big)a_rb_r
+ =5\,120\cdot9\,593\,856
+ =\boxed{49\,120\,542\,720}.
+\]
+
+\section{Relation to prescribed areas and checks}
+\paragraph{Other area questions.}
+An equidissection prescribes a common area for every triangle.
+Monsky's theorem~\cite{monsky} gives a parity obstruction for the
+square. In the present polygon, a deepest internal node splits as
+$(1,1)$ and contributes doubled area $2$, whereas the root
+contributes at least $W(W-1)$. Thus for $W\ge3$ the equal-area
+case cannot occur. The question here concerns the information
+that survives when we keep \emph{all} areas but forget their
+locations.
+
+Frolov~\cite[Theorem~1]{frolov} proves a finiteness theorem with
+the polygon, face count and face areas prescribed, allowing
+interior vertices. With only the given vertices, finiteness follows
+already from the finite list of possible diagonals. We ask which
+profiles share an area multiset. Abrams and Pommersheim~\cite[Theorem~5]{ap}
+study the dimension of a projective variety of face areas for a
+fixed triangulation with a nonseparating constraint. Here the triangulation can change. The determinant formula holds
+for arbitrary abscissas on the parabola. Consecutive integers give
+us leaves of width one and make every integer split of an interval
+available.
+
+\paragraph{What the area map forgets.}
+The profiles themselves occur in Schwob's study of middle orders
+on the symmetric group~\cite[Section~3 and Proposition~5.1]{schwob}.
+A split $(a,b)$ contributes a product of chains of sizes $a,b$ to
+a disjoint union of posets. Each product is a connected component.
+Its size $ab$ and longest chain size $a+b-1$ recover $\{a,b\}$.
+The number of gap profiles for $W$ leaves is the entry in column
+$n=W$ of~\cite[Table~1]{schwob}. For $W\ge2$ it is the term at
+index $W-1$ of \href{https://oeis.org/A247139}{OEIS A247139},
+whose first index is $1$. For example, $W=5$ gives three profiles.
+The same table counts multisets of Loday coordinates (A392457),
+which retain $ab$ from each component. Our area multiset retains
+$ab(a+b)$.
+
+\paragraph{A separate count.}
+A direct check can bypass the kernel calculation. At each width
+$d$, loop over \emph{ordered} splits $i+(d-i)$, $1\le i<d$.
+Multiply the counts for one profile of each child, adding the product
+to the count for the sum of those profiles and the root type.
+The initial entry is the empty profile with count one. At width
+$21$ this gives $418\,994$ profiles with a total of
+$6\,564\,120\,420$ trees, the Catalan number
+$\binom{40}{20}/21$. Grouping them by $A$ gives $418\,944$
+area multisets. The $50$ nonsingleton groups and both counts
+in each agree with Sections~\ref{sec:common}--\ref{sec:count}.
+The accompanying \href{https://github.com/tkmt-lab/parabola-area-collisions}
+{code and certificates} include this integer computation.
+
+\paragraph{Authorship.}
+AI systems assisted with proofs, computational checks, literature
+searches and drafting. The author takes responsibility for the
+mathematics, software and presentation. The proofs are written
+arguments with reproducible finite checks.
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ap}
+A.~Abrams and J.~Pommersheim.
+Spaces of polygonal triangulations and Monsky polynomials.
+\emph{Discrete \& Computational Geometry} \textbf{51} (2014),
+132--160. \DOI{10.1007/s00454-013-9553-6}. Preprint \arx{2506.23444v1}.
+
+\bibitem{frolov}
+I.~Frolov. On triangulations with fixed areas.
+\emph{Functional Analysis and Its Applications}
+\textbf{59} (2025), 468--471. \DOI{10.1134/S1234567825040093}.
+Preprint \arx{2311.05775v2}.
+
+\bibitem{monsky}
+P.~Monsky. On dividing a square into triangles.
+\emph{American Mathematical Monthly} \textbf{77} (1970), 161--164.
+\DOI{10.1080/00029890.1970.11992441}.
+
+\bibitem{schwob}
+L.~Schwob. Middle orders: all distributive lattices between weak
+and Bruhat. \arx{2606.12129v1} (2026).
+\end{thebibliography}
+\end{document}

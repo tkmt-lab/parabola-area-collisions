@@ -1,0 +1,33 @@
+{
+  "cff-version": "1.2.0",
+  "type": "software",
+  "message": "Cite the article and exact supporting-code version.",
+  "title": "When triangle areas determine gap pairs on a parabola",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "family-names": "Takimoto",
+      "given-names": "Tatsuhiko",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "Apache-2.0",
+  "preferred-citation": {
+    "type": "article",
+    "title": "When triangle areas determine gap pairs on a parabola",
+    "authors": [
+      {
+        "family-names": "Takimoto",
+        "given-names": "Tatsuhiko"
+      }
+    ],
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "date-released": "2026-12-15",
+    "year": 2026,
+    "month": 12,
+    "url": "https://github.com/tkmt-lab/parabola-area-collisions"
+  },
+  "date-released": "2026-12-15",
+  "repository-code": "https://github.com/tkmt-lab/parabola-area-collisions"
+}
